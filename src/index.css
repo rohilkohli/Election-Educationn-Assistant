@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+
+  --color-natural-bg:     #FDFBF7;
+  --color-natural-ink:    #3D3D3D;
+  --color-natural-olive:  #5A5A40;
+  --color-natural-stone:  #E8E4D9;
+  --color-natural-mist:   #7E99A3;
+  --color-natural-paper:  #F5F2ED;
+
+  --color-wa-green:       #075E54;
+  --color-wa-teal:        #00a884;
+  --color-wa-bubble-user: #dcf8c6;
+  --color-wa-bubble-ai:   #ffffff;
+  --color-wa-bg:          #e5ddd5;
+  --color-wa-dark-bg:     #0b141a;
+}
+
+/* ── Reset & base ──────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply transition-colors duration-300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar            { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track      { background: transparent; }
+  ::-webkit-scrollbar-thumb      { background: rgba(0,0,0,0.18); border-radius: 99px; }
+  .dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); }
+
+  /* Focus ring */
+  :focus-visible { outline: 2px solid #00a884; outline-offset: 2px; border-radius: 4px; }
+}
+
+/* ── WhatsApp Chat Background (pseudo-element fix — no child opacity bleed) ── */
+.wa-chat-bg {
+  position: relative;
+  background-color: #e9e0d8;
+}
+.wa-chat-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png");
+  background-repeat: repeat;
+  background-size: 380px;
+  opacity: 0.055;
+  pointer-events: none;
+  z-index: 0;
+}
+.dark .wa-chat-bg { background-color: #0b141a; }
+.dark .wa-chat-bg::before { opacity: 0.025; }
+.wa-chat-bg > * { position: relative; z-index: 1; }
+
+/* ── Chat bubble premium shadow & subtle gradient ──────────────────────────── */
+.bubble-user {
+  background: linear-gradient(135deg, #e2f7cb 0%, #d2f0b8 100%);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.04);
+}
+.dark .bubble-user {
+  background: linear-gradient(135deg, #005c4b 0%, #004a3c 100%);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+.bubble-ai {
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.10), 0 0 0 0.5px rgba(0,0,0,0.04);
+}
+.dark .bubble-ai {
+  background: #202c33;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* ── Election-type chip hover glow ─────────────────────────────────────────── */
+.election-chip {
+  transition: all 0.18s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.election-chip:hover {
+  box-shadow: 0 0 0 2px #00a884, 0 2px 8px rgba(0,168,132,0.2);
+  transform: translateY(-1px);
+}
+.election-chip:active { transform: scale(0.96); }
+
+/* ── Mic button pulse ring ─────────────────────────────────────────────────── */
+@keyframes mic-ring {
+  0%   { transform: scale(1);   opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0;   }
+}
+.mic-recording::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #ef4444;
+  animation: mic-ring 1.1s ease-out infinite;
+}
+
+/* ── Typing indicator ───────────────────────────────────────────────────────── */
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0);   }
+  30%           { transform: translateY(-5px); }
+}
+.typing-dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: #b0b8bf;
+  animation: typing-bounce 1.3s ease-in-out infinite;
+}
+.dark .typing-dot { background: #546570; }
+.typing-dot:nth-child(2) { animation-delay: 0.18s; }
+.typing-dot:nth-child(3) { animation-delay: 0.36s; }
+
+/* ── Confetti fall animation ────────────────────────────────────────────────── */
+@keyframes confetti-fall {
+  0%   { transform: translateY(-12px) rotate(0deg)   scale(1);   opacity: 1; }
+  80%  { opacity: 0.9; }
+  100% { transform: translateY(105vh) rotate(800deg) scale(0.7); opacity: 0; }
+}
+.confetti-piece { animation: confetti-fall linear forwards; }
+
+/* ── Stage roadmap active dot glow ─────────────────────────────────────────── */
+.stage-dot-active { box-shadow: 0 0 0 4px rgba(0,168,132,0.25); }
+
+/* ── Gradient text ──────────────────────────────────────────────────────────── */
+.text-gradient-civic {
+  background: linear-gradient(135deg, #075E54, #00a884);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Smooth modal overlay blur ──────────────────────────────────────────────── */
+.modal-overlay {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* ── Sidebar scrollbar hide ─────────────────────────────────────────────────── */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ── Send button micro-shine ────────────────────────────────────────────────── */
+.send-btn {
+  background: linear-gradient(145deg, #00c99a, #008f6f);
+  box-shadow: 0 2px 8px rgba(0,168,132,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: all 0.15s ease;
+}
+.send-btn:hover  { box-shadow: 0 4px 14px rgba(0,168,132,0.45); transform: translateY(-1px); }
+.send-btn:active { transform: scale(0.93); box-shadow: none; }
+
+/* ── Quiz option letter badge ───────────────────────────────────────────────── */
+.quiz-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.06);
+  font-size: 10px;
+  font-weight: 700;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+.dark .quiz-letter { background: rgba(255,255,255,0.08); }
